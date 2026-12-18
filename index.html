@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HardwareRSI: Recursive Self-Improvement Reaches Robot Hardware</title>
+<meta name="description" content="HardwareRSI is the first recursive self-improvement system for robot hardware. A robot-use agent powered by GPT-6 Astra finds the limits of its own hardware, rebuilds it, and lets each new design guide the next.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Why Stop at Software? Recursive Self-Improvement Reaches Robot Hardware">
+<meta property="og:description" content="The first recursive self-improvement system for robot hardware: a robot that finds the limits of its own hardware, rebuilds it, and lets each new design guide the next.">
+<meta property="og:url" content="https://yidayang.github.io/hardwarersi/">
+<meta property="og:image" content="https://yidayang.github.io/hardwarersi/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yidayang.github.io/hardwarersi/">
+<meta name="theme-color" content="#f4f5f7">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261218a">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Hardware<span>RSI</span></a>
+    <nav aria-label="Sections">
+      <a href="#idea">Idea</a>
+      <a href="#how">How it works</a>
+      <a href="#evolution">Evolution</a>
+      <a href="#chain">Many tasks</a>
+      <a href="#real">Real robot</a>
+      <a href="#designs">Designs</a>
+      <a href="#results">Results</a>
+      <a class="keep" href="#paper">Paper</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Why stop at software?</h1>
+    <p class="subtitle">Recursive self-improvement reaches robot hardware</p>
+
+    <div class="hero-grid">
+      <div>
+        <p class="lead"><strong>HardwareRSI is the first recursive self-improvement system for robot hardware.</strong> It takes RSI from the virtual world into the physical one: the robot finds the limits of its own hardware, rebuilds it, and lets each new design guide the next redesign.</p>
+        <p class="lead muted">The robot is run by a robot-use agent powered by GPT-6 Astra. The same agent operates the robot and redesigns it, in one session, with nothing trained and no reward function or search over designs.</p>
+
+        <div class="authors">
+          <a href="https://github.com/YidaYang">Yida Yang</a><sup>1,2,3</sup>,
+          Ao Zhou<sup>1,2,3</sup>,
+          Wei He<sup>1,2,3</sup>,
+          Guang Chen<sup>1,2,3,*</sup>
+        </div>
+        <div class="affil">
+          <span><sup>1</sup> Physical Intelligence Lab, Tongji University</span>
+          <span><sup>2</sup> Shanghai Innovation Institute</span>
+          <span><sup>3</sup> Robotscale AI</span>
+          <span><sup>*</sup> Corresponding author</span>
+        </div>
+        <div class="links">
+          <a class="button primary" href="https://arxiv.org/abs/2611.39816">Paper on arXiv</a>
+          <a class="button" href="https://arxiv.org/pdf/2611.39816">PDF</a>
+          <a class="button" href="#paper">Cite</a>
+        </div>
+      </div>
+
+      <figure class="hero-media">
+        <div class="hero-screen">
+          <video id="hero-sim" class="on" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-loop.jpg" aria-label="In simulation, the robot goes around its self-improvement loop five times to take a bracket out of a deep bin. Each time it operates until its hardware stops it, writes a new design as code, has it built and checked, mounts it and tries again. The fifth design takes the bracket out and puts it on the tray.">
+            <source src="assets/video/hero-loop.mp4" type="video/mp4">
+          </video>
+          <video id="hero-real" muted playsinline preload="none" poster="assets/video/hero-real.jpg" aria-label="On a real arm, the original gripper fails to hold a wide box; the agent designs finger sleeves, they are 3D printed, and with them the arm lifts the box.">
+            <source src="assets/video/hero-real.mp4" type="video/mp4">
+          </video>
+          <div class="board" id="board" aria-hidden="true">
+            <svg class="board-ring" viewBox="0 0 1280 720">
+              <defs><marker id="board-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e8601a"/></marker></defs>
+              <path class="track" d="M 551.08 267.92 A 128 128 0 0 1 728.92 267.92"/>
+              <path class="track" d="M 761.74 320.45 A 128 128 0 0 1 761.74 399.55"/>
+              <path class="track" d="M 728.92 452.08 A 128 128 0 0 1 551.08 452.08"/>
+              <path class="track" d="M 518.26 399.55 A 128 128 0 0 1 518.26 320.45"/>
+              <path class="arc" pathLength="1" d="M 551.08 267.92 A 128 128 0 0 1 728.92 267.92"/>
+              <path class="arc" pathLength="1" d="M 761.74 320.45 A 128 128 0 0 1 761.74 399.55"/>
+              <path class="arc" pathLength="1" d="M 728.92 452.08 A 128 128 0 0 1 551.08 452.08"/>
+              <path class="arc" pathLength="1" d="M 518.26 399.55 A 128 128 0 0 1 518.26 320.45"/>
+              <text class="who" x="640" y="350">the agent</text>
+              <text class="name" x="640" y="383">GPT-6 Astra</text>
+              <text class="lbl" x="640" y="190">hardware<tspan x="640" dy="1.18em">limit</tspan></text>
+              <text class="lbl end long" x="497" y="368">next attempt, through the new hardware</text>
+              <text class="lbl end short" x="497" y="371">next attempt</text>
+            </svg>
+            <div class="pane op">
+              <p class="title"><i>1</i>Operate<span class="tag"></span></p>
+              <figure class="cam"><img alt=""><figcaption></figcaption></figure>
+              <p class="limit"></p>
+              <span class="speed">sped up</span>
+            </div>
+            <div class="pane rd">
+              <p class="title"><i>2</i>Redesign<span class="tag"></span></p>
+              <p class="fix"></p>
+              <pre class="src"></pre>
+            </div>
+            <div class="pane ck">
+              <p class="title"><i>3</i>Preview and check<span class="tag"></span></p>
+              <div class="builder"><p class="bhead"></p><ul class="checks"><li></li><li></li><li></li><li></li></ul><p class="bfoot"></p></div>
+            </div>
+            <div class="pane mt">
+              <p class="title"><i>4</i>Mount<span class="tag"></span></p>
+            </div>
+          </div>
+          <span class="hero-speed off" id="hero-speed"></span>
+        </div>
+        <figcaption>
+          <span class="hero-caption" id="hero-caption">The original gripper cannot reach the bracket at the bottom of the bin. The agent designs a long rod with a suction cup.</span>
+          <span class="hero-switch" id="hero-switch">
+            <button type="button" class="on" data-clip="sim" aria-pressed="true">Simulation</button>
+            <button type="button" data-clip="real" aria-pressed="false">Real robot</button>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="numbers">
+      <div>
+        <div class="big">3 <em>&rarr;</em> 33</div>
+        <p>of 36 manipulation tasks completed: 3 with the original hardware, 33 once the robot rebuilds itself.</p>
+      </div>
+      <div>
+        <div class="big">5</div>
+        <p>new designs per task on average, each built on what the one before ran into. On one task, 28.</p>
+      </div>
+      <div>
+        <div class="big">3 of 4</div>
+        <p>task families in which one design does all three tasks. Another design does every step of a four-step assembly job.</p>
+      </div>
+      <div>
+        <div class="big">22%</div>
+        <p>fewer steps after the first success, at the median. Hardware and software keep improving together: 28 of 29 tasks get faster.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="idea">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>From virtual to physical</h2>
+      <div class="text">
+        <p>Self-improving agents already rewrite their own code, prompts and skills. Robot-use agents now operate real robots much as computer-use agents operate computers. In both cases the hardware stays exactly as it was built, so whatever the agent learns is capped by hardware it cannot change.</p>
+        <p>HardwareRSI puts the hardware inside the loop. The robot-use agent that operates the robot also rebuilds the robot it uses, again and again. By physical self-evolution we mean exactly this: the hardware itself evolves.</p>
+      </div>
+    </div>
+
+    <div class="quad reveal" role="table" aria-label="What changes, and who changes it">
+      <div class="corner" role="presentation"></div>
+      <div class="colhead" role="columnheader">The software changes</div>
+      <div class="colhead" role="columnheader">The hardware changes</div>
+
+      <div class="rowhead" role="rowheader">Someone else changes it</div>
+      <div class="cell" data-col="The software changes" role="cell"><b>Programming and training</b>People write the robot's code or train its policy.</div>
+      <div class="cell" data-col="The hardware changes" role="cell"><b>Tool design and co-design</b>A designer or an optimizer builds parts for the robot and scores them against a goal that people wrote.</div>
+
+      <div class="rowhead" role="rowheader">The robot changes itself, recursively</div>
+      <div class="cell" data-col="The software changes" role="cell"><b>Self-improving agents</b>They rewrite their own code, prompts and skills. On a robot, the hardware stays fixed.</div>
+      <div class="cell ours" data-col="The hardware changes" role="cell"><b>HardwareRSI</b>The robot's own agent finds the limits of its hardware, rebuilds it, and bases each new design on what the last one showed it.<br><span class="first">The first system here</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>How it works</h2>
+      <div class="text">
+        <p>One agent runs the whole loop. It operates the robot, works out what about its hardware is holding it back, writes a new design as code, checks it, mounts it, and goes back to work with the new hardware.</p>
+        <p class="muted">Below, the loop runs through the five redesigns of the bin task from the video at the top. Each card shows what the agent saw, wrote or got back at that step.</p>
+      </div>
+    </div>
+
+    <div class="loop reveal" id="loop">
+      <div class="loop-bar">
+        <ol class="turns" id="loop-turns" aria-label="Turns of the loop"></ol>
+        <button type="button" class="loop-play" id="loop-play" aria-controls="loop-ring">Pause</button>
+      </div>
+
+      <div class="loop-ring" id="loop-ring">
+        <div class="agent">
+          <svg class="ring" viewBox="-100 -100 200 200" aria-hidden="true">
+            <defs><marker id="loop-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e8601a"/></marker></defs>
+            <path class="arc" d="M -40 -69.28 A 80 80 0 0 1 40 -69.28" marker-end="url(#loop-head)"/>
+            <path class="arc" d="M 69.28 -40 A 80 80 0 0 1 69.28 40" marker-end="url(#loop-head)"/>
+            <path class="arc" d="M 40 69.28 A 80 80 0 0 1 -40 69.28" marker-end="url(#loop-head)"/>
+            <path class="arc" d="M -69.28 40 A 80 80 0 0 1 -69.28 -40" marker-end="url(#loop-head)"/>
+          </svg>
+          <p class="who"><span>the agent</span><b>GPT-6 Astra</b></p>
+          <p class="who-line">All four steps are done by one agent, <b>GPT-6 Astra</b>.</p>
+        </div>
+        <p class="soft"><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M7 26 V15 A11 11 0 0 1 29 15 V21" fill="none" stroke="#7c828b" stroke-width="2"/><path d="M24.5 18 L29 24 L33.5 18" fill="none" stroke="#7c828b" stroke-width="2"/></svg>Or it rewrites its own scripts and notes and tries again with the same hardware.</p>
+        <article class="stage-card operate"><header><h3><span class="k">1</span>Operate</h3><span class="tag"></span></header><div class="layers"></div></article>
+        <div class="flow f1"><span class="down" aria-hidden="true">&darr;</span>hardware limit</div>
+        <article class="stage-card redesign"><header><h3><span class="k">2</span>Redesign</h3><span class="tag"></span></header><div class="layers"></div></article>
+        <div class="flow f2" aria-hidden="true"><span class="down">&darr;</span></div>
+        <article class="stage-card check"><header><h3><span class="k">3</span>Preview and check</h3><span class="tag"></span></header><div class="layers"></div></article>
+        <div class="flow f3" aria-hidden="true"><span class="down">&darr;</span></div>
+        <article class="stage-card mount"><header><h3><span class="k">4</span>Mount</h3><span class="tag"></span></header><div class="layers"></div></article>
+        <div class="flow f4"><span class="down" aria-hidden="true">&uarr;</span>next attempt, through the new hardware<span class="back"> (back to 1)</span></div>
+      </div>
+    </div>
+
+    <div class="facts reveal">
+      <div>
+        <h3>What it sees and does</h3>
+        <p>It acts through 17 tools: it observes, moves, grips, measures depth, drives any motors it has added, and previews and mounts new designs. It sees only what the robot senses, plus a report after every move saying why the move stopped. It never sees the simulator's state.</p>
+      </div>
+      <div>
+        <h3>What it can change</h3>
+        <p>Its software: scripts, skills and notes that carry over between attempts. Its hardware: one assembly file and a CadQuery program for every part. It can add fingers, suction cups, cameras, touch sensors, servos, linear actuators and springs anywhere on the arm, give parts free, sprung or motor-driven joints, and replace or remove the hand.</p>
+      </div>
+      <div>
+        <h3>What checks it</h3>
+        <p>A builder turns the programs into STL meshes, assembles the robot in MuJoCo, and rejects designs that are too heavy, overlap themselves or do not sit on their mounts. Added parts collide like everything else, and actuators are held to their ratings. The same STL files go to the 3D printer.</p>
+      </div>
+    </div>
+    <div class="rules reveal">
+      <p>Each session allows up to 30 attempts of 5,000 steps, 50 ms each, and mounting new hardware starts a new attempt. The goal is to succeed first, then to need fewer steps, and the agent decides when it is done. Nothing is trained, and there is no reward function and no search over designs.</p>
+      <p class="muted">The tools that observe and move the robot are adapted from <a href="https://github.com/YidaYang/embodify">Embodify</a>, an open-source plugin that lets coding agents use robots.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="recursion">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Each design shapes the next</h2>
+      <div class="text">
+        <p>The loop is recursive because the hardware is both what the agent improves and the instrument it improves with. A camera in a new place, a longer reach or a different grip changes what the robot can see and do on its next attempt, and that changes what it decides to build next.</p>
+        <p class="formula" role="math" aria-label="D sub k plus 1 and S sub k plus 1 equal pi of E sub 0 through E sub k, where E sub k equals A sub T of D sub k and S sub k">(<i>D</i><sub><i>k</i>+1</sub>, <i>S</i><sub><i>k</i>+1</sub>) = <i>&pi;</i>(<i>E</i><sub>0</sub>, &hellip;, <i>E</i><sub><i>k</i></sub>),<span class="gap"></span><i>E</i><sub><i>k</i></sub> = <i>A</i><sub><i>T</i></sub>(<i>D</i><sub><i>k</i></sub>, <i>S</i><sub><i>k</i></sub>)</p>
+        <p>In the paper's notation, the agent <i>&pi;</i> designs the next hardware <i>D</i> and writes the next software <i>S</i> from the records <i>E</i> of every attempt so far, and each record comes from operating the hardware it built last. The hardware sits on both sides. Hold <i>D</i> fixed and this is software-only self-improvement.</p>
+        <p class="muted">Here are the first and second designs from the loop above, side by side: what the robot's own wrist camera showed the agent before and after it moved that camera.</p>
+      </div>
+    </div>
+
+    <div class="eyes reveal">
+      <figure>
+        <img data-photo="wrist-1" alt="Wrist camera view: the rim of the bin fills the picture and the bracket below is hidden." loading="lazy">
+        <figcaption><span class="label">Design 1</span>A 290 mm suction rod reaches the bracket, but from the wrist camera the rim of the bin hides it.</figcaption>
+      </figure>
+      <figure>
+        <img data-photo="wrist-2" alt="Wrist camera view after the camera was moved: looking down through the opening at the rod touching the bracket." loading="lazy">
+        <figcaption><span class="label">Design 2</span>The agent moved its camera to the other side of the rod. Now it can watch the rod meet the bracket, and see that the cup lands at an angle and cannot seal.</figcaption>
+      </figure>
+    </div>
+    <p class="note-line">Frames from the robot's wrist camera, as the agent saw them. In the simulator's camera the bracket is orange.</p>
+
+    <div class="charts reveal">
+      <div class="chart">
+        <h3>Tasks completed, out of 36, by how many times the robot rebuilt itself</h3>
+        <svg id="chart-cumulative" viewBox="0 0 640 300" role="img" aria-label="3 tasks with the original hardware, 12 within one redesign, 20 within two, 33 in all."></svg>
+      </div>
+      <div class="chart">
+        <h3>The 21 tasks that took several designs</h3>
+        <svg id="chart-ablation" viewBox="0 0 460 210" role="img" aria-label="HardwareRSI completes all 21. Allowed one redesign, the agent completes 9. Told to design before operating the robot, it completes 5."></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="evolution">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Watch the hardware evolve</h2>
+      <div class="text">
+        <p>Four tasks, one design at a time. Each change is taken from the note the agent wrote when it mounted that design; open the note to read it as written. What happened next comes from the run itself and from the agent's diagnosis in its following note.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" id="story-tabs"></div>
+    <p class="story-setup" id="story-setup"></p>
+    <div class="stage" id="stage">
+      <div class="stage-image">
+        <img id="stage-img" alt="">
+        <div class="pager">
+          <button class="icon-button" id="prev" aria-label="Previous design">&larr;</button>
+          <button class="icon-button" id="next" aria-label="Next design">&rarr;</button>
+        </div>
+      </div>
+      <div class="stage-text" aria-live="polite">
+        <div class="version" id="stage-version"></div>
+        <div class="label count" id="stage-count"></div>
+        <div class="part"><span class="label">What it changed</span><p id="stage-change"></p></div>
+        <div class="part result" id="stage-result"><span class="label">What happened</span><p id="stage-outcome"></p></div>
+        <details id="stage-note"><summary>The agent's note, as written</summary><p class="zh" lang="zh" id="stage-original"></p></details>
+      </div>
+    </div>
+    <div class="strip" id="strip" aria-label="Hardware versions in this task"></div>
+    <div class="story-close">
+      <p id="story-closing"></p>
+      <p class="ablation" id="story-ablation"></p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="chain">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>One design, many tasks</h2>
+      <div class="text">
+        <p>A part that fits a single job is a tool. The hardware the robot builds for itself is meant to keep working from one job to the next, so we also gave it whole task families, three related tasks sharing one budget of 90 attempts, and a job whose steps come from different families.</p>
+        <p class="muted">The video starts with the original hardware and every design the robot built for one such job, assembling an electronic module, and ends with the last design doing all four steps, each from a different kind of task, in one workspace and without changing hardware.</p>
+      </div>
+    </div>
+
+    <div class="chain reveal">
+      <figure class="chain-video">
+        <div class="frame">
+          <video id="chain-video" class="autoplay" muted loop playsinline preload="metadata" poster="assets/video/chain.jpg" aria-label="In simulation: the original hardware and the ten designs the robot built for an assembly job, each replaying the attempt that got furthest, then the last design doing every step: it picks the marked board out of a tray, slides it into a chassis along its rails, and snaps the cover on."><source src="assets/video/chain.mp4" type="video/mp4"></video>
+          <div class="chain-tiles" id="chain-tiles" aria-hidden="true">
+            <div class="tile" style="left:0.312%;top:0.417%"><b>Original</b><span class="pips"><i></i><i></i><i></i><i></i></span></div>
+            <div class="tile" style="left:25.312%;top:0.417%"><b>Design 1</b><span class="pips"><i></i><i></i><i></i><i></i></span></div>
+            <div class="tile" style="left:50.312%;top:0.417%"><b>Design 2</b><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+            <div class="tile" style="left:75.312%;top:0.417%"><b>Design 3</b><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+            <div class="tile" style="left:0.312%;top:33.750%"><b>Design 4</b><span class="pips"><i></i><i></i><i></i><i></i></span></div>
+            <div class="tile" style="left:25.312%;top:33.750%"><b>Design 5</b><span class="pips"><i></i><i></i><i></i><i></i></span></div>
+            <div class="tile" style="left:50.312%;top:33.750%"><b>Design 6</b><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+            <div class="tile" style="left:75.312%;top:33.750%"><b>Design 7</b><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+            <div class="tile all" style="left:0.312%;top:67.083%"><b>Design 8</b><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+            <div class="tile" style="left:25.312%;top:67.083%"><b>Design 9</b><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+            <div class="tile all" style="left:50.312%;top:67.083%"><b>Design 10</b><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+            <div class="tile legend" style="left:75.312%;top:67.083%"><b>10 designs, 14 attempts</b><span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i></span> steps it got through</span><span><i class="box"></i> did every step</span></div>
+          </div>
+          <span class="video-tag"><span class="long">Simulation, sped up</span><span class="short">Sped up</span></span>
+        </div>
+        <figcaption class="chain-caption" id="chain-caption">The original hardware and every design the robot built for this job, each replaying the attempt that got furthest.</figcaption>
+      </figure>
+      <h3 class="chain-title">Assembling an electronic module</h3>
+      <ol class="chain-steps" id="chain-steps">
+        <li data-at="8.7"><span class="label">Restricted view</span><b>Find the marked board</b>Four boards look the same; the work order is on the underside of one. Design 2 carried a borescope to read it, and later designs go straight to that board.</li>
+        <li data-at="9.97"><span class="label">Flush and edge</span><b>Lift it out of the tray</b>The board lies flat in a tight cell, with no edge for fingers to get under.</li>
+        <li data-at="11.5"><span class="label">Insertion</span><b>Slide it into the chassis</b>Along the guide rails, all the way to the end stop.</li>
+        <li data-at="15.0"><span class="label">Insertion</span><b>Snap the cover on</b>Both of its clips have to catch on the chassis.</li>
+      </ol>
+      <p class="fineprint">Design 8 was the first to do every step, on the 12th attempt, in 950 steps. Two more redesigns brought the job down to 726 steps; the second half of the video shows the last design.</p>
+    </div>
+
+    <div class="shared reveal">
+      <h3>Three of four task families, one design for the whole family</h3>
+      <div class="shared-grid">
+        <div>
+          <span class="label">Insertion</span>
+          <div class="which">Design 1</div>
+          <p>Round pin into a hole, square pin into a square hole, pin into a hole at the bottom of a recess. All three by the 10th attempt.</p>
+        </div>
+        <div>
+          <span class="label">Restricted view</span>
+          <div class="which">Design 2</div>
+          <p>Foreign object deep in narrow tubes, indicator in a chassis behind a grille, mark inside a horizontal blind hole. All three by the 14th attempt; design 3 then cut the total from 1567 to 636 steps.</p>
+        </div>
+        <div>
+          <span class="label">Confined spaces</span>
+          <div class="which">Design 19</div>
+          <p>Bracket from the bottom of a bin, ring from a narrow-necked container, screw dropped into a gap in a machine. Each earlier design did part of the family and showed the agent what the next one needed; design 19 did all three by the 45th attempt.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="after">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Better after it succeeds</h2>
+      <div class="text">
+        <p>A first success does not end the session. The agent keeps practicing with the hardware it has, rewriting its scripts and notes, and redesigns that hardware whenever it sees a better design. Each feeds the other: what it learns while operating goes into the next design, and a new design changes how it operates.</p>
+        <p class="muted">In 28 of the 29 tasks it completed more than once, it kept cutting the steps a task takes, by a median of 22%: in 19 through practice with the same hardware, in 11 with a new design.</p>
+      </div>
+    </div>
+
+    <div class="after reveal">
+      <div class="chart">
+        <h3>Steps cut after the first success, one bar per task</h3>
+        <svg id="chart-after" viewBox="0 0 720 280" role="img" aria-label="For each of the 29 tasks completed more than once, the share of steps cut from the first success to the shortest success, split into practice with the same hardware and a new design. The median is 22 percent."></svg>
+        <div class="legend"><span><i class="practice"></i>Practice, same hardware</span><span><i></i>A new design</span></div>
+      </div>
+      <div class="cases">
+        <div>
+          <span class="label">Practice, same hardware</span>
+          <div class="big">462 <em>&rarr;</em> 174</div>
+          <p>steps to carry a tray of balls by its side handles, as its scripts and notes improve.</p>
+        </div>
+        <div>
+          <span class="label">A new design after success</span>
+          <div class="big">3551 <em>&rarr;</em> 1101</div>
+          <p>steps to turn a crank five times, after it adds a sleeve that keeps the socket centered.</p>
+        </div>
+        <div>
+          <span class="label">From operating into hardware</span>
+          <div class="big">305 <em>&rarr;</em> 205</div>
+          <p>steps to lay a plate on two pins. The agent measured the plate's 76&deg; tilt with one design and built that angle into the next.</p>
+        </div>
+        <div>
+          <span class="label">On the real arm</span>
+          <div class="big">15.6 <em>&rarr;</em> 9.0 s</div>
+          <p>to lift a wide box with its printed sleeves, over the attempts after its first success.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="real">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>On a real robot</h2>
+      <div class="text">
+        <p>The same loop runs on a physical arm, a seven-joint AgileX NERO with a parallel gripper and a wrist depth camera. Every part the agent designs is a printable file, so new hardware can be made the same day.</p>
+      </div>
+    </div>
+
+    <div class="real reveal">
+      <div class="text">
+        <h3>Rebuilt on the robot itself</h3>
+        <p>The gripper opens to about 90 mm. Asked only to lift a box, the agent first grasps a corner, and the box slips. From where its fingers touched the box and how it slipped, it works out that the gripper cannot span the box. It writes CAD for a pair of sleeves that fit over its fingers and widen the grip.</p>
+        <p>Once the sleeves are printed and fitted, it lifts the box. It keeps going after that first success and brings the lift down from 15.6 s to 9.0 s.</p>
+      </div>
+      <div>
+        <div class="pair">
+          <figure>
+            <video class="autoplay" muted loop playsinline preload="metadata" poster="assets/video/box-original.jpg"><source src="assets/video/box-original.mp4" type="video/mp4"></video>
+            <figcaption class="small">Original gripper</figcaption>
+          </figure>
+          <figure>
+            <video class="autoplay" muted loop playsinline preload="metadata" poster="assets/video/box-sleeves.jpg"><source src="assets/video/box-sleeves.mp4" type="video/mp4"></video>
+            <figcaption class="small">With the sleeves it designed</figcaption>
+          </figure>
+        </div>
+        <div class="sleeve-3d">
+          <div class="viewer" id="sleeve-viewer" data-src="assets/models/sleeve.glb">
+            <button class="button load" type="button">Turn the sleeve in 3D</button>
+          </div>
+          <figure style="margin:0">
+            <img data-photo="real/box-sleeves" alt="The printed sleeves on the gripper, holding the box level." loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2px">
+          </figure>
+        </div>
+        <p class="fineprint">Videos replay the first and fifth attempts at 2&times; speed. The 3D model is the left sleeve exactly as it was printed.</p>
+      </div>
+    </div>
+
+    <div class="real-code reveal">
+      <div class="text">
+        <p>Part of the program the agent wrote for the sleeves, comments included. The two highlighted lines are what widen the grip.</p>
+      </div>
+      <pre aria-label="Excerpt of the CadQuery program the agent wrote for the left sleeve"><span class="c"># Continuous back surface, approximately 0.3 mm outside the stock taper.</span>
+back = cq.Workplane("YZ").polyline([
+    (.075, .02130), (.1091, .027308),
+    (.1091, .033308), (.075, .02730)
+]).close().extrude(.0388).translate((-.0135, 0, 0))
+
+<span class="c"># Stop seats against the original fingertip. The offset adds 76 mm aperture.</span>
+<span class="hl">stop = block(-.014, .026, .1091, .1191, -.005, .0403)
+blade = block(-.014, .026, .1161, .184, -.005, .003)</span>
+result = [back, *rails, stop, blade]</pre>
+    </div>
+    </div>
+
+    <div class="real reveal">
+      <div class="text">
+        <h3>Evolved in simulation, then built</h3>
+        <p>For the bin task above, the long fingers the agent arrived at in simulation were resized for the real gripper, 3D printed, and fitted to the arm.</p>
+      </div>
+      <div class="trio">
+        <figure><img data-photo="real/fingers-printed" alt="The two finger parts on the print bed." loading="lazy"><figcaption class="small">The printed fingers</figcaption></figure>
+        <figure><img data-photo="real/fingers-opening" alt="The long fingers passing through the 50 mm opening of the bin." loading="lazy"><figcaption class="small">Through the 50 mm opening</figcaption></figure>
+        <figure><img data-photo="real/fingers-bracket" alt="The long fingers holding the bracket above the bin." loading="lazy"><figcaption class="small">Holding the bracket</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="designs">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Thirty robots that rebuilt themselves</h2>
+      <div class="text">
+        <p>Every design that completed a task after the robot redesigned itself. In 23 of the 30, the design includes a moved camera, a sensor, a motor, a spring or a suction cup, parts that change what the robot can sense and do as well as its shape.</p>
+      </div>
+    </div>
+
+    <div class="filters reveal">
+      <div class="chips" id="family-chips"><span class="label">Task family</span></div>
+      <div class="chips" id="part-chips"><span class="label">Includes</span></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="grid-empty" hidden>No design matches both filters.</p>
+  </div>
+</section>
+
+<section class="block" id="results">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Results</h2>
+      <div class="text">
+        <p>Each task gets one session of up to 30 attempts. The agent decides for itself when to redesign and when it is done.</p>
+      </div>
+    </div>
+
+    <div class="result-numbers reveal">
+      <div><div class="big">33 of 36</div><p>tasks completed, 30 of them only after the robot rebuilt itself.</p></div>
+      <div><div class="big">3 of 4</div><p>task families where a single design completed all three tasks it was given.</p></div>
+      <div><div class="big">22%</div><p>fewer steps after the first success, at the median. 28 of 29 tasks got faster, through practice or through a new design.</p></div>
+    </div>
+
+    <div class="families reveal">
+      <h3>By task family</h3>
+      <div id="family-rows"></div>
+      <div class="legend"><span><i class="orig"></i>Original hardware</span><span><i></i>After it rebuilt itself</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="bench">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>The benchmark</h2>
+      <div class="text">
+        <p>HardwareRSI-Bench has 36 manipulation tasks in eight families, each drawn from a real job: reaching into deep shelves and bins, fitting pins and plates, holding a spring-loaded flap while taking something out, reading marks the robot cannot see from where it stands, turning cranks and caps.</p>
+      </div>
+    </div>
+    <div class="bench reveal" id="bench-grid"></div>
+    <div class="bench-legend"><span><i></i>Completed after redesign</span><span><i class="original"></i>Completed with the original hardware</span><span><i class="open"></i>Not completed</span></div>
+  </div>
+</section>
+
+<section class="vision">
+  <div class="wrap reveal">
+    <p>A robot does not have to leave the factory in its final form.</p>
+    <p>An agent that can rebuild its own hardware can keep fitting itself to the job in front of it, and each new design is where it starts the next one. We are extending HardwareRSI to more tasks, more robots and longer runs on real hardware.</p>
+  </div>
+</section>
+
+<section class="block" id="paper">
+  <div class="wrap paper reveal">
+    <div>
+      <h2>Paper</h2>
+    </div>
+    <div>
+      <p><a href="https://arxiv.org/abs/2611.39816">Why Stop at Software? Recursive Self-Improvement Reaches Robot Hardware</a>. Yida Yang, Ao Zhou, Wei He, Guang Chen. arXiv 2611.39816, 2026.</p>
+      <div class="cite">
+        <pre id="bibtex">@article{yang2026hardwarersi,
+  title   = {Why Stop at Software? Recursive Self-Improvement
+             Reaches Robot Hardware},
+  author  = {Yang, Yida and Zhou, Ao and He, Wei and Chen, Guang},
+  journal = {arXiv preprint arXiv:2611.39816},
+  year    = {2026}
+}</pre>
+        <button class="button" type="button" id="copy-bibtex">Copy</button>
+      </div>
+      <p class="contact">Questions and ideas are welcome: <a href="mailto:yida@mail.tongji.edu.cn">yida@mail.tongji.edu.cn</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>HardwareRSI, 2026</span>
+    <span>Every robot image on this page is rendered from the agent's own runs or filmed on the real arm.</span>
+  </div>
+</footer>
+
+<dialog class="design-card" id="design-card">
+  <button class="icon-button close" type="button" aria-label="Close">&times;</button>
+  <div class="inner">
+    <img id="card-img" alt="">
+    <div class="info">
+      <span class="label" id="card-family"></span>
+      <h3 id="card-name"></h3>
+      <div class="facts" id="card-facts"></div>
+      <p id="card-note"></p>
+      <details><summary class="label">The agent's note, as written</summary><p class="zh" lang="zh" id="card-original"></p></details>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/js/data.js?v=20261218a"></script>
+<script src="assets/js/site.js?v=20261218a"></script>
+</body>
+</html>
